@@ -54,6 +54,7 @@ const tierIcons = {
 export default function EventsClient({ userTier, userEvents, allEvents }: EventsClientProps) {
   const { user } = useUser()
   const [isUpgrading, setIsUpgrading] = useState(false)
+  const [isDowngrading, setIsDowngrading] = useState(false)
   const [currentTier, setCurrentTier] = useState(userTier)
 
   const handleTierUpgrade = async () => {
@@ -82,7 +83,6 @@ export default function EventsClient({ userTier, userEvents, allEvents }: Events
           document.body.classList.add("animate-tier-upgrade")
           setTimeout(() => {
             document.body.classList.remove("animate-tier-upgrade")
-            window.location.reload()
           }, 800)
         } else {
           console.error("Failed to upgrade tier")
@@ -92,6 +92,44 @@ export default function EventsClient({ userTier, userEvents, allEvents }: Events
       console.error("Error upgrading tier:", error)
     } finally {
       setIsUpgrading(false)
+    }
+  }
+
+  const handleTierDowngrade = async () => {
+    if (!user) return
+
+    setIsDowngrading(true)
+
+    try {
+      const tiers: UserTier[] = ["free", "silver", "gold", "platinum"]
+      const currentIndex = tiers.indexOf(currentTier)
+
+      if (currentIndex > 0) {
+        const newTier = tiers[currentIndex - 1]
+
+        const response = await fetch("/api/downgrade-tier", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ newTier }),
+        })
+
+        if (response.ok) {
+          setCurrentTier(newTier)
+          // Add elegant transition effect
+          document.body.classList.add("animate-tier-downgrade")
+          setTimeout(() => {
+            document.body.classList.remove("animate-tier-downgrade")
+          }, 800)
+        } else {
+          console.error("Failed to downgrade tier")
+        }
+      }
+    } catch (error) {
+      console.error("Error downgrading tier:", error)
+    } finally {
+      setIsDowngrading(false)
     }
   }
 
@@ -181,25 +219,47 @@ export default function EventsClient({ userTier, userEvents, allEvents }: Events
                       ` Upgrade to unlock ${restrictedEvents.length} more premium experiences.`}
                   </CardDescription>
                 </div>
-                {currentTier !== "platinum" && (
-                  <Button
-                    onClick={handleTierUpgrade}
-                    disabled={isUpgrading}
-                    className="dark-glass-card text-white hover:bg-white/10 border border-white/20 shadow-2xl hover:shadow-gray-900/50 transition-all duration-500 transform hover:scale-105 px-8 py-4 text-lg font-medium"
-                  >
-                    {isUpgrading ? (
-                      <>
-                        <Zap className="h-5 w-5 mr-3 animate-spin" />
-                        Upgrading...
-                      </>
-                    ) : (
-                      <>
-                        <Crown className="h-5 w-5 mr-3" />
-                        Upgrade Tier
-                      </>
-                    )}
-                  </Button>
-                )}
+                <div className="flex space-x-4">
+                  {currentTier !== "free" && (
+                    <Button
+                      onClick={handleTierDowngrade}
+                      disabled={isDowngrading}
+                      variant="outline"
+                      className="dark-glass-card text-white hover:bg-white/10 border border-white/20 shadow-2xl hover:shadow-gray-900/50 transition-all duration-500 transform hover:scale-105 px-6 py-3 text-base font-medium"
+                    >
+                      {isDowngrading ? (
+                        <>
+                          <Zap className="h-4 w-4 mr-2 animate-spin" />
+                          Downgrading...
+                        </>
+                      ) : (
+                        <>
+                          <ArrowLeft className="h-4 w-4 mr-2" />
+                          Downgrade Tier
+                        </>
+                      )}
+                    </Button>
+                  )}
+                  {currentTier !== "platinum" && (
+                    <Button
+                      onClick={handleTierUpgrade}
+                      disabled={isUpgrading}
+                      className="dark-glass-card text-white hover:bg-white/10 border border-white/20 shadow-2xl hover:shadow-gray-900/50 transition-all duration-500 transform hover:scale-105 px-8 py-4 text-lg font-medium"
+                    >
+                      {isUpgrading ? (
+                        <>
+                          <Zap className="h-5 w-5 mr-3 animate-spin" />
+                          Upgrading...
+                        </>
+                      ) : (
+                        <>
+                          <Crown className="h-5 w-5 mr-3" />
+                          Upgrade Tier
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           </Card>

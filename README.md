@@ -4,12 +4,12 @@ A responsive web application that allows logged-in users to view events based on
 
 ## Features
 
-- 🔐 **Authentication**: Secure login/signup with Clerk.dev
-- 🎯 **Tier-Based Access**: Users see events based on their membership level
-- 📱 **Responsive Design**: Mobile-friendly interface with Tailwind CSS
-- 🎨 **Modern UI**: Clean, elegant design with shadcn/ui components
-- ⚡ **Real-time Updates**: Dynamic tier upgrades and event filtering
-- 🔒 **Protected Routes**: Authenticated access to event listings
+-  **Authentication**: Secure login/signup with Clerk.dev
+-  **Tier-Based Access**: Users see events based on their membership level
+-  **Responsive Design**: Mobile-friendly interface with Tailwind CSS
+-  **Modern UI**: Clean, elegant design with shadcn/ui components
+-  **Real-time Updates**: Dynamic tier upgrades and event filtering
+-  **Protected Routes**: Authenticated access to event listings
 
 ## Tech Stack
 

@@ -81,6 +81,21 @@
   }
 }
 
+@keyframes tierDowngrade {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9) rotate(-5deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
 .animate-elegant-float {
   animation: elegantFloat 6s ease-in-out infinite;
 }
@@ -91,6 +106,10 @@
 
 .animate-tier-upgrade {
   animation: tierUpgrade 0.8s ease-in-out;
+}
+
+.animate-tier-downgrade {
+  animation: tierDowngrade 0.8s ease-in-out;
 }
 
 .luxury-shimmer {
