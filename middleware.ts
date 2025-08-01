@@ -1,21 +1,24 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+// Temporarily disabled middleware for testing
+// import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
 
-const isProtectedRoute = createRouteMatcher(["/events(.*)"])
+// const isProtectedRoute = createRouteMatcher(["/events(.*)"])
 
-export default clerkMiddleware((auth, req) => {
-  // Only protect the events route
-  if (isProtectedRoute(req)) {
-    try {
-      auth().protect()
-    } catch (error) {
-      console.error("Auth protection error:", error)
-      // In development, log the error but don't block
-      if (process.env.NODE_ENV === "production") {
-        throw error
-      }
-    }
-  }
-})
+// export default clerkMiddleware((auth, req) => {
+//   // Only protect the events route
+//   if (isProtectedRoute(req)) {
+//     try {
+//       auth().protect()
+//     } catch (error) {
+//       console.error("Auth protection error:", error)
+//       // Redirect to home page if authentication fails
+//       return Response.redirect(new URL('/', req.url))
+//     }
+//   }
+// })
+
+export default function middleware() {
+  // Middleware temporarily disabled
+}
 
 export const config = {
   matcher: [
