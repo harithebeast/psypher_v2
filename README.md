@@ -146,7 +146,7 @@ The application is ready for deployment on Vercel:
 \`\`\`
 ├── app/
 │   ├── events/
-│   │   ├── events-client.tsx
+│   ��   ├── events-client.tsx
 │   │   ├── loading.tsx
 │   │   └── page.tsx
 │   ├── globals.css
