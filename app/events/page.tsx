@@ -4,6 +4,9 @@ import { getEventsForTier, getAllEvents } from "@/lib/supabase"
 import { getUserTier } from "@/lib/clerk-utils"
 import EventsClient from "./events-client"
 
+// Force dynamic rendering since this page uses authentication
+export const dynamic = 'force-dynamic'
+
 export default async function EventsPage() {
   try {
     const { userId } = await auth()
